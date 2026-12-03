@@ -1,0 +1,196 @@
+<html>
+
+	<head>
+		<meta http-equiv="content-type" content="text/html;charset=utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<title>BLKH (Keld Helsgaun)</title>
+        <link href="CSS/a_tag_effects.css" rel="stylesheet" type="text/css">
+<style type="text/css">
+<!--
+body,td,th {
+	font-family: Arial, Helvetica, sans-serif;
+}
+a:link {
+	text-decoration: none;
+	color: #000099;
+}
+a:visited {
+	text-decoration: none;
+}
+a:hover {
+	text-decoration: none;
+	color: #990000;
+}
+a:active {
+	text-decoration: none;
+}
+.style2 {
+	color: #CC0000;
+	font-weight: bold;
+}
+.style9 {font-size: medium}
+.a {font-family: Arial}
+-->
+</style>
+</head>
+	<body bgcolor="white">
+	<blockquote>
+	  <p>
+      <center>
+	      <p>&nbsp;</p>
+	      <p class="style9">&nbsp;</p>
+	      <p><font size="7"><strong class="Green">BLKH</strong><span class="style2"><br>
+          </span></font><b>Version 1.1 (March 2021)<br>
+          </b></p>
+      </center>
+        <div align="center"><span style="font-family:Arial;mso-fareast-font-family:&quot;Times New Roman&quot;"><img
+src="usa1097.btsp.jpeg" alt=""
+width=602 height=446 id="_x0000_i1025"></span>
+          </p>
+        </div>
+      <p align="left">	    <span style="font-family:Arial;mso-fareast-font-family:&quot;Times New Roman&quot;">BLKH
+is a program for solving the Bottleneck Traveling Salesman Problem and the
+Maximum Scatter Traveling Salesman Problem, two variations of the classical
+Traveling Salesman Problem. The Bottleneck Traveling Salesman Problem (BTSP)
+asks for a tour in which the largest edge is as small as possible. The figure
+above depicts an optimal solution for a BTSP instance consisting of 1097 cities
+in the 49 continental US states. The Maximum Scatter Traveling Salesman Problem
+asks for a tour in which the smallest edge is as large as possible. The figure
+below depicts a near-optimal solution of the MSTSP version of the US instance.</span></p>
+      <p align="center" class="a"><span style="font-family:Arial"><img
+src="usa1097.mstsp.jpeg" alt=""
+width=602 height=446 id="_x0000_i1026"></span></p>
+      <p align="left" class="a">      <span style='font-family:Arial'>BLKH has been described in the report
+      <o:p></o:p>
+      </span></p>
+      <p><span style='font-family:Arial'>&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;K.
+        Helsgaun,<br>
+  &nbsp; &nbsp; &nbsp; &nbsp; <strong>&nbsp;</strong><em><a href="BLKH_Report.pdf">Solving the Bottleneck
+    Traveling Salesman Problem Using the Lin-Kernighan-Helsgaun Algorithm</a></em>. <br>
+  &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;Computer Science Report #143, Roskilde
+        University, 2014.
+  <o:p></o:p>
+      </span></p>
+      <p>&nbsp;</p>
+      <div align="left">
+	    <p><b><span style='font-family:Arial'>Installation</span></b><span
+style='font-family:Arial'>
+        <o:p></o:p>
+	    </span></p>
+        <p><span style='font-family:Arial'>BLKH has been implemented in the programming
+          language C and runs under Unix/Linux.
+          <o:p></o:p>
+        </span></p>
+        <p><span style='font-family:Arial'>Source code, test instances and solution
+          tours can be downloaded here: <a href="https://github.com/KeldHelsgaun/LKH/releases/download/BLKH-1.1/BLKH-1.1.tgz">BLKH-1.1.tgz</a> (gzipped
+          tar file, approximately 1 MB).<br>
+  <br>
+          Execute the following UNIX commands:
+  <o:p></o:p>
+        </span></p>
+        <blockquote style='margin-top:5.0pt;margin-bottom:5.0pt'>
+          <p><span style='font-family:Arial'>tar xvfz BLKH-1.1.tgz<br>
+            cd BLKH-1.1<br>
+            make _O
+            <o:p></o:p>
+          </span></p>
+        </blockquote>
+        <p><span style='font-family:Arial'>Five executable files called BLKH, BLKH_EXP,
+          MBLKH, MBLKH_EXP, and LKH will now be available in the directory BLKH-1.0. LKH
+          is an executable of LKH-2.0.9.
+            <o:p></o:p>
+        </span></p>
+        <p><span style='font-family:Arial'>More efficient executables of BLKH and
+          BLKH_EXP are obtained by executing the UNIX command:
+          <o:p></o:p>
+        </span></p>
+        <blockquote style='margin-top:5.0pt;margin-bottom:5.0pt'>
+          <p><span style='font-family:Arial'>make _R
+            <o:p></o:p>
+          </span></p>
+        </blockquote>
+        <p><span style='font-family:Arial'>BLKH is used for solving a given BSTP
+          instance once, whereas BLKH_EXP is used for solving a BTSP instance using a
+        specified number of independent runs, default is 10. </span></p>
+        <p><span style='font-family:Arial'>MBLKH and MBLKH_EXP are
+          the corresponding executables for solving MSTSP instances.
+  <o:p></o:p>
+        </span></p>
+        <p><span style='font-family:Arial'>To ease the running of BLKH and BLKH_EXP,
+          four scripts, runBLKH, runBLKH_ASYM, runBLKH_EXP, and runBLKH_ASYM_EXP, are
+          provided. They create suitable parameter files and execute BLKH or BLKH_EXP.
+          Scripts with the denotation ASYM are used for asymmetric instances.
+        <o:p></o:p>
+        </span></p>
+        <p><span style='font-family:Arial'>Similarly, to ease the running of MBLKH and
+          MBLKH_EXP, four scripts, runMBLKH, runMBLKH_ASYM, runMBLKH_EXP, and
+          runMBLKH_ASYM_EXP, are provided.
+            <o:p></o:p>
+        </span></p>
+        <p><span style='font-family:Arial'>In order to ease solution of a specified set
+          of instances, the following scripts are provided:<br>
+  <br>
+  &nbsp; &nbsp; &nbsp; runAMAT, runATSPLIB, runBALAS, runCOIN, runCRANE, runDISK,
+          runHARD,<br>
+  &nbsp; &nbsp; &nbsp; runJM, runMSTSP, runNATIONAL, runRAN, runRECT, runRTILT,
+          runSHOP,<br>
+  &nbsp; &nbsp; &nbsp; runSMAT, runSTILT, runSUPER, runTEST, runTMAT, runTSMAT,
+          runTSPLIB,<br>
+  &nbsp; &nbsp; &nbsp; runUK66+US1097, runVERY_LARGE, runVLSI
+  <o:p></o:p>
+        </span></p>
+        <p><span style='font-family:Arial'>It is recommended to run the script runTEST   
+          in order to test the installation:
+          <o:p></o:p>
+        </span></p>
+        <p><span style='font-family:Arial'>&nbsp; &nbsp; &nbsp; ./runTEST
+            <o:p></o:p>
+        </span></p>
+        <p><span style='font-family:Arial'>The BLKH-1.1 directory contains the
+          following subdirectories:
+            <o:p></o:p>
+        </span></p>
+        <p><span style='font-family:Arial'>&nbsp; &nbsp; &nbsp; TSP_INSTANCES:&nbsp;&nbsp; &nbsp; &nbsp;Library of symmetric benchmark instances.<br>
+  &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;
+  &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;&nbsp; &nbsp; &nbsp;  &nbsp;The
+          files (418 MB) can be downloaded from <br>
+  &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;
+  &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;  &nbsp; &nbsp; &nbsp; &nbsp; <a href="https://github.com/KeldHelsgaun/LKH/releases/download/BLKH-data/TSP_INSTANCES.tgz">TSP_INSTANCES.tgz</a>
+  <o:p></o:p>
+        </span></p>
+        <p><span style='font-family:Arial'>&nbsp; &nbsp; &nbsp; ATSP_INSTANCES:  &nbsp; &nbsp;</span><span style='font-family:Arial'>Library
+          of asymmetric benchmark instances.<br>
+  &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;
+          &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; The files
+          (478 MB) can be downloaded from <br>
+  &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;
+          &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;
+          <a href="https://github.com/KeldHelsgaun/LKH/releases/download/BLKH-data/ATSP_INSTANCES.tgz">ATSP_INSTANCES.tgz</a>
+          <o:p></o:p>
+        </span></p>
+        <p><span style='font-family:Arial'>&nbsp; &nbsp; &nbsp; SRC:&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;&nbsp;Source code of BLKH.
+            <o:p></o:p>
+        </span></p>
+        <p><span style='font-family:Arial'>&nbsp; &nbsp; &nbsp; LKH-2.0.9:&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;&nbsp; &nbsp; &nbsp;&nbsp;Source code of the current
+          version of LKH.
+        <o:p></o:p>
+        </span></p>
+        <p><span style='font-family:Arial'>&nbsp; &nbsp; &nbsp; TMP:&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;Temporary files used during the solution process.
+            <o:p></o:p>
+        </span></p>
+        <p><strong>CHANGES IN VERSION 1.1</strong>:</p>
+        <p><a href="../LKH/">LKH-2.0.9</a> is used instead of LKH-2.0.7. This makes POPMUSIC candidate edge generation and GPX2 recombination available.</p>
+        <p><strong>VERSION 1.0</strong>:</p>
+        <p>Created April 2014.</p>
+        <p>&nbsp;</p>
+        <p align="center"><span style="font-family:Arial;mso-fareast-font-family:&quot;Times New Roman&quot;">[<a
+href="../">home</a>]
+            <o:p></o:p>
+        </span></p>
+	  </div>
+	</blockquote>
+	<div align="left">
+
+</div></body>
+
+</html>

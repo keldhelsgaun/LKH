@@ -1,0 +1,100 @@
+<html>
+<head>
+<meta http-equiv="content-type" content="text/html;charset=utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CLKH (Keld Helsgaun)</title>
+<link href="CSS/a_tag_effects.css" rel="stylesheet" type="text/css">
+<style type="text/css">
+<!--
+body, td, th {
+	font-family: Arial, Helvetica, sans-serif;
+}
+a:link {
+	text-decoration: none;
+	color: #000099;
+}
+a:visited {
+	text-decoration: none;
+}
+a:hover {
+	text-decoration: none;
+	color: #990000;
+}
+a:active {
+	text-decoration: none;
+}
+.style2 {
+	color: #CC0000;
+	font-weight: bold;
+}
+.style3 {
+	font-family: "Courier New", Courier, monospace
+}
+.style6 {
+	font-size: small
+}
+.style8 {
+	font-family: "Courier New", Courier, monospace;
+	font-size: medium;
+}
+.style9 {
+	font-size: medium
+}
+-->
+</style>
+</head>
+<body bgcolor="white">
+<blockquote>
+  <center>
+    <p><span class="style6"><font size="7"><strong>CLKH</strong></font></span><font size="7"><br>
+      </font><b>Version 1.1 (March 2021)</b></p>
+  </center>
+  <div align="center"><img src="49usa1097.png" width="594" height="335">
+    </p>
+  </div>
+  <p>CLKH is a program for solving the Clustered Traveling Salesman Problem (CTSP), an extension of the Traveling Salesman Problem (TSP) where the set of cities is partitioned into clusters, and the salesman has to visit the cities of each cluster consecutively. The figure above depicts a solution  for an instance consisting of 1097 cities in the 49 continental US states (each state forms a cluster).</p>
+  <p>CLKH transforms a CTSP instance into a TSP instance and solves the latter using the TSP-solver LKH. Despite that LKH is not modified in order to cater for the unusual structure of the TSP instances, CLKH's performance is quite impressive. All instances in a well-known library of benchmark instances, <a href="http://www.cs.rhul.ac.uk/home/zvero/GTSPLIB/">GTSPLIB</a>, could be solved in a reasonable time, and it was possible to find high-quality solutions for a series of new large-scale instances with up to 17,180 clusters and 85,900 vertices. </p>
+  <p>CLKH has been described in the report</p>
+  <p>&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;K. Helsgaun,<br>
+    &nbsp; &nbsp; &nbsp; &nbsp; <strong>&nbsp;</strong><em><a href="CLKH_Report.pdf">Solving the Clustered Traveling Salesman Problem Using the Lin-Kernighan-Helsgaun Algorithm</a></em>. <br>
+    &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;Computer Science Report #142, Roskilde University, 2014.</p>
+  <p><b>Installation</b></p>
+  <p>CLKH has been implemented in the programming language C and runs under Unix/Linux.</p>
+  <p>Source code, test instances and solution tours can be downloaded here: <a href="https://github.com/KeldHelsgaun/LKH/releases/download/CLKH-1.1/CLKH-1.1.tgz">CLKH-1.1.tgz</a> (gzipped tar file, approximately 10 MB).<br>
+    <br>
+    Execute the following UNIX commands: </p>
+  <blockquote>
+    <p>tar xvfz CLKH-1.0.tgz<br>
+      cd CLKH-1.0<br>
+      make</p>
+  </blockquote>
+  <p>Four executable files called CLKH, CLKH_EXP, CLKH_CHECK, and LKH will now be available in the directory CLKH-1.1. </p>
+  <p>CLKH is used for solving a given  instance once, whereas CLKH_EXP is used for solving an instance using a specified number of independent runs. <br>
+    CLKH_CHECK may be used to check that a solution tour is feasible (i.e., visits the cities of each cluster consecutively and has the correct length). <br>
+    LKH is an executable of LKH-2.0.9. </p>
+  <p>To ease the running of CLKH and CLKH_EXP,  two scripts, runCLKH and runCLKH_EXP, are provided. They create suitable parameter files and next execute CLKH and CLKH_EXP, respectively. </p>
+  <p>The scripts runSmall, runLarge and runVeryLarge can be used for solving the GTSPLIB instances. It is recommended to run the script runSmall in order to test the installation:</p>
+  <p>&nbsp; &nbsp; &nbsp; &nbsp; ./runSmall</p>
+  <p>The software is distributed for research use. The author reserves all rights to the code.  </p>
+  <p><strong>BAF instances</strong></p>
+  <p>In his PhD thesis,&nbsp; &ldquo;<a href="http://tel.archives-ouvertes.fr/docs/00/45/93/67/PDF/2008AVIG0166_0_0.pdf"><em>Techniques hybrides de recherche exacte et approch&eacute;e: application &agrave; des probl&egrave;mes de transport</em></a>&rdquo; (2008), Boris Bontoux defined a series of GTSP instances, where the groups (clusters) are not formed by a clustering method (as is the case for GTSPLIB), but are formed pseudorandomly. The current best tour costs found by CLKH are reported <a href="CLKH_BAF_Results.pdf">here</a>. The instances and the tours can be downloaded <a href="https://github.com/KeldHelsgaun/LKH/releases/download/CLKH-data/BAF.tgz">here</a> in tgz format.</p>
+  <p><strong>MOM instances</strong></p>
+  <p>The paper &quot;M. Mestria, L. S. Ochi, and S. de Lima Martins: <a href="http://www.sciencedirect.com/science/article/pii/S0305054812002122"><em>GRASP with path relinking for the symmetric Euclidean clustered traveling salesman problem</em></a>. Computers &amp; Operations Research, Vol. 40, Issue 12, pp. 3218&ndash;3229 (2013)&quot; provides a <a href="http://labic.ic.uff.br/Instance/index.php">suite of test instances</a> for the Euclidean CTSP. The current best tour costs found by CLKH are reported <a href="CLKH_MOM_Results.pdf">here</a>. The instances (in <a href="http://www.cs.rhul.ac.uk/home/zvero/GTSPLIB/">GTSPLIB format</a>) and the tours can be downloaded <a href="https://github.com/KeldHelsgaun/LKH/releases/download/CLKH-data/MOM.tgz">here</a> in tgz format.</p>
+  <p><strong>A 115,475-city instance</strong></p>
+  <p>Professor <a href="http://www.math.uwaterloo.ca/~bico/">William J. Cook</a> has proposed a <a href="http://www.math.uwaterloo.ca/tsp/data/usa/index.html">115,475-city challenge</a> through (nearly) all cities, towns, and villages in the contiguous 48 states, plus the District of Columbia. A CTSP version of the challenge is provided <a href="https://github.com/KeldHelsgaun/LKH/releases/download/CLKH-data/49usa115475.gtsp.gz">here</a>. The current best tour for this version was found by CLKH and has a length of 6,306,372.</p>
+  <p><strong>CHANGES IN VERSION 1.1</strong>:</p>
+  <p><a href="../LKH/">LKH-2.0.9</a> is used instead of LKH-2.0.7. This makes POPMUSIC candidate edge generation and GPX2 recombination available.</p>
+  <p><strong>VERSION 1.0</strong>:</p>
+  <p>Created December 2013. </p>
+  <p><br>
+  </p>
+  <p>
+    <center>
+      [<a href="../">home</a>]
+    </center>
+  </p>
+</blockquote>
+ 
+
+</body>
+</html>

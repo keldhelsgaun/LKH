@@ -1,0 +1,345 @@
+<!doctype html>
+<html>
+<head>
+<meta http-equiv="content-type" content="text/html;charset=utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LKH-3 (Keld Helsgaun)</title>
+<link href="CSS/a_tag_effects.css" rel="stylesheet" type="text/css">
+<style type="text/css">
+<!--
+body, td, th {
+	font-family: Arial, Helvetica, sans-serif;
+}
+a:link {
+	text-decoration: none;
+	color: #000099;
+}
+a:visited {
+	text-decoration: none;
+}
+a:hover {
+	text-decoration: none;
+	color: #990000;
+}
+a:active {
+	text-decoration: none;
+}
+.style2 {
+	color: #2330CC;
+	font-weight: bold;
+}
+.style3 {
+	font-family: "Courier New", Courier, monospace
+}
+.style6 {
+	font-size: small
+}
+.style8 {
+	font-family: "Courier New", Courier, monospace;
+	font-size: medium;
+}
+.style9 {
+	font-size: medium
+}
+-->
+</style>
+</head>
+<body bgcolor="white">
+<blockquote>
+  <center>
+    <p><span class="style2"><font size="7">LKH-3<br>
+      </font></span><b>Version 3.0.15 (December 2026)</b></p>
+    <p><b><br>
+  </b></p>
+  </center>
+  <center>
+    <p><img src="vrp.jpg" width="269" height="187" alt="VRP image"></p>
+  </center>
+  <p>&nbsp;</p>
+  <p>LKH-3 is an extension of <a href="../LKH/">LKH-2</a> for solving constrained traveling salesman and vehicle routing problems. The extension has been described in the report</p>
+  <blockquote>
+    <p>K. Helsgaun, <br>
+      <a href="LKH-3_REPORT.pdf"><em>An Extension of the Lin-Kernighan-Helsgaun TSP Solver for Constrained Traveling Salesman and Vehicle Routing Problems</em></a>.<br>
+      Technical Report, Roskilde University, 2017. <br>
+    </p>
+  </blockquote>
+  <p> Currently, LKH-3 is able to solve the following problem types:</p>
+  <p>From LKH-2:</p>
+  <blockquote>
+    <p>TSP: Symmetric traveling salesman problem<br>
+      ATSP: Asymmetric traveling salesman problem<br>
+      HCP: Hamiltonian cycle problem<br>
+    HPP: Hamiltonian path problem</p>
+    <p>Since constraint handling adds overhead, LKH-2 is recommended for these problem types.<br>
+    </p>
+  </blockquote>
+  <p>New in LKH-3:</p>
+  <blockquote>
+    <p><a href="https://github.com/KeldHelsgaun/LKH/releases/download/LKH-3-data/ACVRP.tgz">ACVRP</a>: Asymmetric capacitated vehicle routing problem<br>
+      <a href="https://github.com/KeldHelsgaun/LKH/releases/download/LKH-3-data/ADCVRP.tgz">ADCVRP</a>: Asymmetric distance constrained vehicle routing problem<br>
+      <a href="https://github.com/KeldHelsgaun/LKH/releases/download/LKH-3-data/BMTSP.tgz">BMTSP</a>: Bounded multiple traveling salesman problem<br>
+      <a href="https://github.com/KeldHelsgaun/LKH/releases/download/LKH-3-data/BWTSP.tgz">BWTSP</a>: Black and white traveling salesman problem<br>
+      <a href="https://github.com/KeldHelsgaun/LKH/releases/download/LKH-3-data/CATSPP.tgz">CATSPP</a>: Constrained asymmetric traveling salesman path problem<br>
+      <a href="https://github.com/KeldHelsgaun/LKH/releases/download/LKH-3-data/CBTSP.tgz">CBTSP</a>: Colored balanced traveling salesman problem<br>
+      <a href="https://github.com/KeldHelsgaun/LKH/releases/download/LKH-3-data/CBnTSP.tgz">CBnTSP</a>: Colored bottleneck traveling salesman problem<br>
+      <a href="https://github.com/KeldHelsgaun/LKH/releases/download/LKH-3-data/CCCTSP.tgz">CCCTSP</a>: Cumulative capacitated colored traveling salesman problem<br>
+      <a href="https://github.com/KeldHelsgaun/LKH/releases/download/LKH-3-data/CCVRP.tgz">CCVRP</a>: Cumulative capacitated vehicle routing problem<br>
+      <a href="https://github.com/KeldHelsgaun/LKH/releases/download/LKH-3-data/CluVRP.tgz">CluVRP</a>: Clustered vehicle routing problem<br>
+      <a href="https://github.com/KeldHelsgaun/LKH/releases/download/LKH-3-data/CTSP.tgz">CTSP</a>: Colored traveling salesman problem<br>
+    <a href="https://github.com/KeldHelsgaun/LKH/releases/download/LKH-3-data/CTSP-d.tgz">CTSP-d</a>: Clustered traveling salesman problem with <em>d</em>-relaxed priority rule<br>
+      <a href="https://github.com/KeldHelsgaun/LKH/releases/download/LKH-3-data/CVRP.tgz">CVRP</a>: Capacitated vehicle routing problem<br>
+      <a href="https://github.com/KeldHelsgaun/LKH/releases/download/LKH-3-data/CVRPTW.tgz">CVRPTW</a>: Capacitated vehicle routing problem with time windows<br>
+      <a href="https://github.com/KeldHelsgaun/LKH/releases/download/LKH-3-data/DCVRP.tgz">DCVRP</a>: Distance constrained capacitated vehicle routing problem<br>
+      <a href="https://github.com/KeldHelsgaun/LKH/releases/download/LKH-3-data/GCTSP.tgz">GCTSP</a>: General colored traveling salesman problem<br>
+      <a href="https://github.com/KeldHelsgaun/LKH/releases/download/LKH-3-data/k-TSP.tgz">k-TSP</a>: k-traveling salesman problem<br>
+      <a href="https://github.com/KeldHelsgaun/LKH/releases/download/LKH-3-data/1-PDTSP.tgz">1-PDTSP</a>: One-commodity pickup-and-delivery traveling salesman problem<br>
+      <a href="https://github.com/KeldHelsgaun/LKH/releases/download/LKH-3-data/m-PDTSP.tgz">m-PDTSP</a>: Multi-commodity pickup-and-delivery traveling salesman problem<br>
+      <a href="https://github.com/KeldHelsgaun/LKH/releases/download/LKH-3-data/m1-PDTSP.tgz">m1-PDTSP</a>: Multi-commodity one-to-one pickup-and-delivery traveling salesman problem<br>
+	  <a href="https://github.com/KeldHelsgaun/LKH/releases/download/LKH-3-data/MDMTSP.tgz">MDMTSP</a>: Multiple depot multiple traveling salesman problem<br>
+      <a href="https://github.com/KeldHelsgaun/LKH/releases/download/LKH-3-data/MLP.tgz">MLP</a>: Minimum latency problem<br>
+      <a href="https://github.com/KeldHelsgaun/LKH/releases/download/LKH-3-data/MSCTSP.tgz">MSCTSP</a>: Maximum scattered colored traveling salesman problem<br>
+      <a href="https://github.com/KeldHelsgaun/LKH/releases/download/LKH-3-data/MTRP.tgz">MTRP</a>: Multiple traveling repairman problem<br>
+      <a href="https://github.com/KeldHelsgaun/LKH/releases/download/LKH-3-data/MTRPD.tgz">MTRPD</a>: Multiple traveling repairman problem with distance constraints<br>
+      <a href="https://github.com/KeldHelsgaun/LKH/releases/download/LKH-3-data/mTSP.tgz">mTSP</a>: Multiple traveling salesman problem<br>
+      <a href="https://github.com/KeldHelsgaun/LKH/releases/download/LKH-3-data/O-k-TSP.tgz">O-k-TSP</a>: Open k-traveling salesman problem <img src="new.gif" width="28" height="11" alt=""/><br>
+      <a href="https://github.com/KeldHelsgaun/LKH/releases/download/LKH-3-data/OCMTSP.tgz">OCMTSP</a>: Open close multiple traveling salesman problem<br>
+      <a href="https://github.com/KeldHelsgaun/LKH/releases/download/LKH-3-data/OP.tgz">OP</a>: Orienteering problem <img src="new.gif" width="28" height="11" alt=""/><br>
+      <a href="https://github.com/KeldHelsgaun/LKH/releases/download/LKH-3-data/OVRP.tgz">OVRP</a>: Open vehicle routing problem<br>
+    <a href="https://github.com/KeldHelsgaun/LKH/releases/download/LKH-3-data/PCTSP.tgz">PCTSP</a>: Precedence-constrained colored traveling salesman problem<br>
+    <a href="https://github.com/KeldHelsgaun/LKH/releases/download/LKH-3-data/PC-TSP.tgz">PC-TSP</a>: Prize-collecting traveling salesman problem <img src="new.gif" width="28" height="11" alt=""/><br>
+      <a href="https://github.com/KeldHelsgaun/LKH/releases/download/LKH-3-data/PDPTW.tgz">PDPTW</a>: Pickup-and-delivery problem with time windows<br>
+      <a href="https://github.com/KeldHelsgaun/LKH/releases/download/LKH-3-data/PDTSP.tgz">PDTSP</a>: Pickup-and-delivery traveling salesman problem<br>
+      <a href="https://github.com/KeldHelsgaun/LKH/releases/download/LKH-3-data/PDTSPF.tgz">PDTSPF</a>: Pickup-and-delivery traveling salesman problem with FIFO loading<br>
+      <a href="https://github.com/KeldHelsgaun/LKH/releases/download/LKH-3-data/PDTSPL.tgz">PDTSPL</a>: Pickup-and-delivery traveling salesman problem with LIFO loading<br>
+      <a href="https://github.com/KeldHelsgaun/LKH/releases/download/LKH-3-data/PTP.tgz">PTP</a>: Profitable tour problem <img src="new.gif" width="28" height="11" alt=""/><br>
+      <a href="https://github.com/KeldHelsgaun/LKH/releases/download/LKH-3-data/PTSP.tgz">PTSP</a>: Homogeneous probability traveling salesman problem<br>
+      <a href="https://github.com/KeldHelsgaun/LKH/releases/download/LKH-3-data/RCTVRP.tgz">RCTVRP</a>: Risk-constrained cash-in-transit vehicle routing problem<br>
+      <a href="https://github.com/KeldHelsgaun/LKH/releases/download/LKH-3-data/RCTVRPTW.tgz">RCTVRPTW</a>: Risk-constrained cash-in-transit vehicle routing problem with time windows<br>
+	  <a href="https://github.com/KeldHelsgaun/LKH/releases/download/LKH-3-data/SoftCluVRP.tgz">SoftCluVRP</a>: Soft-clustered vehicle routing problem<br>
+      <a href="https://github.com/KeldHelsgaun/LKH/releases/download/LKH-3-data/SOP.tgz">SOP</a>: Sequential ordering problem<br>
+    <a href="https://github.com/KeldHelsgaun/LKH/releases/download/LKH-3-data/STTSP.tgz">STTSP</a>: Steiner traveling salesman problem<br>
+    <a href="https://github.com/KeldHelsgaun/LKH/releases/download/LKH-3-data/TOP.tgz">TOP</a>: Team orienteering problem <img src="new.gif" width="28" height="11" alt=""/><br>
+      <a href="https://github.com/KeldHelsgaun/LKH/releases/download/LKH-3-data/TRP.tgz">TRP</a>: Traveling repairman problem<br>
+      <a href="https://github.com/KeldHelsgaun/LKH/releases/download/LKH-3-data/TSPMD.tgz">TSP-mD</a>: Traveling salesman problem with multiple drones <img src="new.gif" width="28" height="11" alt=""/><br>
+      <a href="https://github.com/KeldHelsgaun/LKH/releases/download/LKH-3-data/TSPDL.tgz">TSPDL</a>: Traveling salesman problem with draft limits<br>
+      <a href="https://github.com/KeldHelsgaun/LKH/releases/download/LKH-3-data/TSPPD.tgz">TSPPD</a>: Traveling salesman problem with pickups and deliveries<br>
+      <a href="https://github.com/KeldHelsgaun/LKH/releases/download/LKH-3-data/TSPTW.tgz">TSPTW</a>: Traveling salesman problem with time windows<br>
+      <a href="https://github.com/KeldHelsgaun/LKH/releases/download/LKH-3-data/VRPB.tgz">VRPB</a>: Vehicle routing problem with backhauls<br>
+      <a href="https://github.com/KeldHelsgaun/LKH/releases/download/LKH-3-data/VRPBTW.tgz">VRPBTW</a>: Vehicle routing problem with backhauls and time windows<br>
+      <a href="https://github.com/KeldHelsgaun/LKH/releases/download/LKH-3-data/VRPMPD.tgz">VRPMPD</a>: Vehicle routing problem with mixed pickup and delivery<br>
+      <a href="https://github.com/KeldHelsgaun/LKH/releases/download/LKH-3-data/VRPMPDTW.tgz">VRPMPDTW</a>: Vehicle routing problem with mixed pickup and delivery and time windows<br>
+      <a href="https://github.com/KeldHelsgaun/LKH/releases/download/LKH-3-data/VRPSPD.tgz">VRPSPD</a>: Vehicle routing problem with simultaneous pickup and delivery<br>
+    <a href="https://github.com/KeldHelsgaun/LKH/releases/download/LKH-3-data/VRPSPDTW.tgz">VRPSPDTW</a>: Vehicle routing problem with simultaneous pickup and delivery and time windows</p>
+  </blockquote>
+  <p>Extensive testing on benchmark instances from the literature has shown that LKH-3 is effective. Best known solutions are often obtained, and in some cases, new best solutions are found. Instances and best solutions obtained by LKH-3 may be downloaded by clicking on the problem types above. Unpack a downloaded file, <em>file_name</em>.tgz, by executing</p>
+  <blockquote>
+    <p>tar xvfz<em> file_name</em>.tgz</p>
+  </blockquote>
+  <p>Run scripts are provided for Unix/Linux.</p>
+  <p>A list of scientific applications of LKH may be seen <a href="../LKH/ScientificApplications.html">here</a>.</p>
+  <p><b>Installation</b></p>
+  <p>LKH-3 has been implemented in the programming language C. The software is entirely written in ANSI C and portable across a number of computer platforms and C compilers.</p>
+  <p>The code can be downloaded here: <a href="https://github.com/KeldHelsgaun/LKH/releases/download/LKH-3.0.15/LKH-3.0.15.tgz">LKH-3.0.15.tgz</a> (gzipped tar file, approximately 2.3 MB). <br>
+    <br>
+    On a Unix/Linux machine execute the following commands: </p>
+  <blockquote>
+    <p>tar xvfz LKH-3.0.15.tgz<br>
+      cd LKH-3.0.15<br>
+      make</p>
+  </blockquote>
+  <p>An executable file called LKH will now be available in the directory LKH-3.0.15. </p>
+  <p>A stand-alone executable for Windows machines may be downloaded <a href="https://github.com/KeldHelsgaun/LKH/releases/download/LKH-3.0.15/LKH-3.exe">here</a>. A Visual Studio 2022 project is available <a href="https://github.com/KeldHelsgaun/LKH/releases/download/LKH-3.0.15/LKHWin-3.0.15.zip">here</a>.</p>
+  <p>The code is distributed for academic and non-commercial use. The author reserves all rights to the code.</p>
+  <p><strong>CHANGES IN VERSION 3.0.15:</strong></p>
+	<p>New keyword: <span class="style3">EXCLUDE_FIXED_CANDIDATES = { YES | NO }</span> (default: <span class="style3">NO</span>)<br>	
+		If <span class="style3">YES</span>, fixed edges are not counted among the <span class="style3">MAX_CANDIDATES</span> candidate<br>
+  edges of a node.</p>
+	<p>New keyword:  <span class="style3">LEARNED_CANDIDATE_RUNS</span> = &lt;runs&gt; [&lt;trials&gt;]<br>
+	  Short learning runs before the ordinary runs; the edges of their final<br>
+	  tours are added permanently to the candidate sets. Default: 5 100 for<br>
+    problems with a penalty function, 0 otherwise.</p>
+	<p>EAX recombination is available.</p>
+	<p>The <span class="style3">RECOMBINATION</span> keyword may be followed by <span class="style3">PENALTY</span> or <span class="style3">COST</span>:</p>
+  <blockquote>
+	  <p> <span class="style3">RECOMBINATION = { IPT | GPX2 | CLARIST } [ PENALTY | COST ]</span><br>
+		  <span class="style3">PENALTY</span> makes the recombination compare (penalty, cost) lexicographically<br>
+		  for problems with a penalty function; <span class="style3">COST</span> compares cost only.<br>
+		  Default: <span class="style3">PENALTY</span> for <span class="style3">CLARIST</span>, 
+		  <span class="style3">COST</span> for <span class="style3">IPT</span> and 
+		  <span class="style3">GPX2</span>.  </p>
+  </blockquote>
+  <p>EAX may be selected as crossover: </p><blockquote><span class="style3">CROSSOVER = { ERXT | EAX }</span>
+  </blockquote>
+  <p>For problems with more than one salesman, the genetic algorithm now measures<br>
+    the distance between individuals as the distance between solutions, not between tours<br>
+    (the order of the routes does not count).</p>
+	<p><span class="style3">SALESMEN</span> &gt;= <span class="style3">DIMENSION</span>
+		is now accepted when <span class="style3">MTSP_MIN_SIZE</span> = 0.</p>
+  <p><strong>CHANGES IN VERSION 3.0.14:</strong><br>
+</p>
+  <p>Added code for solving<br>
+    the orienteering problem (OP),<br>
+    the team orienteering problem (TOP),<br>
+    the traveling salesman problem with multiple drones (TSP-mD)<br>
+    (<span class="style3">PROBLEM_TYPE = TSPMD</span>; new keywords: <span class="style3">DRONES, ENDURANCE</span>),<br>
+    the open k-traveling salesman problem (O-k-TSP) (<span class="style3">PROBLEM_TYPE = OKTSP</span>),<br>
+    the prize-collecting traveling salesman problem (PC-TSP), and<br>
+    the profitable tour problem (PTP); new keyword: <span class="style3">ALPHA</span>.</p>
+  <p><strong>CHANGES IN VERSION 3.0.13:</strong></p>
+  <p>Added code for solving <br>
+    the maximum scattered colored traveling salesman problem (MSCTSP), <br>
+    the precedence-constrained colored traveling salesman problem (PCTSP), and<br>
+    the constrained asymmetric traveling salesman path problem (CATSPP).</p>
+  <p><strong>CHANGES IN VERSION 3.0.12:</strong></p>
+  <p>Added code for solving <br>
+    the general colored traveling salesman problem (GCTSP) and<br>
+  the cumulative capacitated colored traveling salesman problem (CCCTSP).</p>
+  <p><strong>CHANGES IN VERSION 3.0.11:</strong></p>
+  <p>Added code for solving <br>
+    the clustered vehicle routing problem (CluVRP) and<br>
+    the 
+  soft-clustered vehicle routing problem (SoftCluVRP).</p>
+  <p><strong>CHANGES IN VERSION 3.0.10:</strong></p>
+  <p>Added code for solving <br>
+    the bounded multiple traveling salesman problem (BMTSP), <br>
+    the colored balanced traveling salesman problem (CBTSP), <br>
+    the colored bottleneck traveling salesman problem (CBnTSP),<br>
+the homogeneous probability traveling salesman problem (PTSP), and<br>
+the clustered traveling salesman problem with<em> d</em>-relaxed priority rule (CTSP-d).<br>
+  </p>
+  <p>New keyword:</p>
+  <blockquote>
+    <p class="style3">PROBABILITY</p>
+  </blockquote>
+  <p><strong>CHANGES IN VERSION 3.0.9:</strong></p>
+  <p>Added code for solving the k-traveling salesman problem (k-TSP).<br>
+  New keyword:</p>
+  <blockquote>
+    <p class="style3">K</p>
+  </blockquote>
+  <p><strong>CHANGES IN VERSION 3.0.8:</strong><br>
+  </p>
+  <p>Tours may now be recombined by Xavier Clarist's recombination (CLARIST).</p>
+  <p>CLARIST recombination is used by giving the following specification in the parameter file:</p>
+  <blockquote>
+    <p class="style3"><span class="style9"><font align="left"> RECOMBINATION = CLARIST</font></span></p>
+  </blockquote>
+  <p><b>CHANGES IN VERSION 3.0.7:</b></p>
+  <p>Added code for solving the asymmetric distance constrained vehicle routing problem (ADCVRP). </p>
+  <p><b>CHANGES IN VERSION 3.0.6:</b></p>
+  <p>Added code for solving the Steiner traveling salesman problem (STTSP). <br>
+  New keyword:</p>
+  <blockquote>
+    <p class="style3">REQUIRED_NODES_SECTION</p>
+  </blockquote>
+  <p><b>CHANGES IN VERSION 3.0.5:</b></p>
+  <p>Added code for solving the open close multiple traveling salesman problem (OCMTSP). <br>
+  New keyword:</p>
+  <blockquote>
+    <p class="style3">EXTERNAL_SALESMEN</p>
+  </blockquote>
+  <p><b>CHANGES IN VERSION 3.0.4:</b></p>
+  <p>Added code for solving the colored traveling salesman problem (CTSP). The node coloring is described in a new data section:</p>
+  <blockquote>
+  <p class="style3"><span class="style9"><font align="left"> CTSP_SET_SECTION</font></span></p>
+   </blockquote>
+  <p>New initial tour algorithm: <span class="style3"><font align="left">CTSP</font></span></p>
+  <p>Added code for solving the minimum latency problem (MLP).</p>
+  <p><b>CHANGES IN VERSION 3.0.3:</b></p>
+  <p>Candidate sets may now be created by means of POPMUSIC by giving the following specification in the parameter file for LKH:</p>
+  <blockquote>
+    <p class="style3"><span class="style9"><font align="left"> CANDIDATE_SET_TYPE = POPMUSIC</font></span></p>
+  </blockquote>
+  <p>The value of the parameter <span class="style3">MAX_CANDIDATES</span> is used to trim the candidate set. There are, however, some other POPMUSIC related parameters. If not specified, they will take their default values. These parameters are:</p>
+  <blockquote>
+    <p> <span class="style3">POPMUSIC_SAMPLE_SIZE =</span> &lt;int&gt; &nbsp;<br>
+      Sample size.<br>
+      Default: 10</p>
+    <p> <span class="style3">POPMUSIC_SOLUTIONS =</span> &lt;int&gt;&nbsp;<br>
+      Number of solutions to generate.<br>
+      Default: 50</p>
+    <p> <span class="style3">POPMUSIC_MAX_NEIGHBORS =</span> &lt;int&gt;<br>
+      Maximum number of nearest neighbors used as candidates in iterated 3-opt for<br>
+      POPMUSIC.<br>
+      Default: 5</p>
+    <p> <span class="style3">POPMUSIC_TRIALS = </span>&lt;int&gt;<br>
+      Number of trials used in iterated 3-opt for POPMUSIC. If the value is zero, the number of trials is the size of the subpath to be optimized.<br>
+      Default: 1</p>
+    <p><span class="style3">POPMUSIC_INITIAL_TOUR = </span>{<span class="style3"> YES </span>|<span class="style3"> NO </span>}<br>
+      Specifies whether the first generated POPMUSIC tour is used as initial tour for Lin-Kernighan.<br>
+      Default: <span class="style3">NO</span></p>
+  </blockquote>
+  <p><b>CHANGES IN VERSION 3.0.2:</b></p>
+  <p>Tours may now be recombined by GPX2 (Generalized Partition Crossover 2) instead of IPT (Iterative Partial Transcription). </p>
+  <p>GPX2 is used by giving the following specification in the parameter file:</p>
+  <blockquote>
+    <p class="style3"><span class="style9"><font align="left">
+      RECOMBINATION = GPX2</font></span><br>
+  </p></blockquote>
+  <p>The possible settings are:</p>
+  <blockquote>
+    <p class="style3"><span class="style9"><font align="left">
+  	RECOMBINATION = { IPT | GPX2 }</font></span><br>
+  </p></blockquote>	
+  <p>IPT is default.</p>
+  <p><b>CHANGES IN VERSION 3.0.1:</b></p>
+  <p>Added code for solving the traveling salesman problem with draft limits (TSPDL).</p>
+  <p><b>NEW IN LKH-3:</b></p>
+  <p><strong>New parameter keywords:</strong></p>
+  <blockquote>
+    <p class="style3"><span class="style9"><font align="left">
+      BWTSP = &lt;integer&gt; &lt;integer&gt; [ &lt;integer&gt; ]</font></span><br>
+      DEPOT = &lt;integer&gt; <br>
+      MAKESPAN = { YES | NO }<br>
+      MTSP_MIN_SIZE = &lt;integer&gt;<br>
+      MTSP_MAX_SIZE = &lt;integer&gt;<br>
+      MTSP_OBJECTIVE = { MINMAX | MINMAX_SIZE | MINSUM }<br>
+      MTSP_SOLUTION_FILE = &lt;string&gt;<br>
+      SINTEF_SOLUTION_FILE = &lt;string&gt;<br>
+      SALESMEN = &lt;integer&gt;<br>
+      SCALE = &lt;integer&gt;<br>
+      SPECIAL <br>
+      VEHICLES = &lt;integer&gt;</p>
+    New initial tour algorithms:<br>
+    <p class="style3">CVRPR<br>
+      MTSP<br>
+      SOP </p>
+    New move types: <br>
+    <p class="style3"> 3 SPECIAL<br>
+      5 SPECIAL </p>
+  </blockquote>
+  <p><strong>New TSPLIB format keywords:</strong><br>
+    <br>
+    The specification part: </p>
+  <blockquote>
+    <p class="style3">DISTANCE : &lt;real&gt;<br>
+      GRID_SIZE : &lt;real&gt;<br>
+      RISK_THRESHOLD : &lt;integer&gt;<br>
+      SALESMEN : &lt;integer&gt;<br>
+      SCALE : &lt;integer&gt;<br>
+      SERVICE_TIME :
+      &lt;integer&gt;<br>
+      VEHICLES : &lt;integer&gt;</p>
+    New edge weight types:<br>
+    <p class="style3">EXACT_2D<br>
+      EXACT_3D<br>
+      FLOOR_2D<br>
+      FLOOR_3D<br>
+      TOR_2D<br>
+      TOR_3D </p>
+  </blockquote>
+  <p> The data part: </p>
+  <blockquote>
+    <p class="style3">BACKHAUL_SECTION<br>
+      PICKUP_AND_DELIVERY_SECTION<br>
+      SERVICE_TIME_SECTION <br>
+      TIME_WINDOW_SECTION</p>
+  </blockquote>
+  <center>
+    <p>[<a href="../">home</a>]</p>
+  </center>
+   
+  
+</blockquote>
+</body>
+</html>
