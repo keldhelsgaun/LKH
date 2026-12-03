@@ -1,6 +1,6 @@
 # LKH — Lin-Kernighan-Helsgaun solvers
 
-Web pages for LKH-2, LKH-3, BLKH, CLKH and ALMRRC by Keld Helsgaun, Roskilde University.
+Web pages for LKH-2, LKH-3, BLKH, CLKH, GLKH and ALMRRC by Keld Helsgaun, Roskilde University.
 Source code and benchmark instances are attached to the [Releases](../../releases).
 
 See also [Research software](https://github.com/KeldHelsgaun/research-software) — CBack, COROUTINE, javaSimulation and jDisco
