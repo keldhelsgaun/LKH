@@ -1,0 +1,112 @@
+<html>
+
+	<head>
+		<meta http-equiv="content-type" content="text/html;charset=utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<title>GLKH (Keld Helsgaun)</title>
+        <link href="CSS/a_tag_effects.css" rel="stylesheet" type="text/css">
+<style type="text/css">
+<!--
+body,td,th {
+	font-family: Arial, Helvetica, sans-serif;
+}
+a:link {
+	text-decoration: none;
+	color: #000099;
+}
+a:visited {
+	text-decoration: none;
+}
+a:hover {
+	text-decoration: none;
+	color: #990000;
+}
+a:active {
+	text-decoration: none;
+}
+.style2 {
+	color: #CC0000;
+	font-weight: bold;
+}
+.style3 {font-family: "Courier New", Courier, monospace}
+.style6 {font-size: small}
+.style8 {font-family: "Courier New", Courier, monospace; font-size: medium; }
+.style9 {font-size: medium}
+-->
+</style>
+</head>
+	<body bgcolor="white">
+	<blockquote>
+	  <p>
+      <center>
+	      <p>&nbsp;</p>
+	      <p class="style9">&nbsp;</p>
+	      <p><span class="style6"><font size="7"><strong>GLKH</strong></font></span><font size="7"><span class="style2"><br>
+          </span></font><b>Version 1.1 (March 2021)<br>
+          </b></p>
+      </center>
+        <div align="center"><img src="49usa1097.jpeg" width="600" height="444">
+          </p>
+        </div>
+      <p>
+	    <center>
+        </center>
+      GLKH is a program for solving the Equality Generalized Traveling Salesman Problem (E-GTSP), an extension of the Traveling Salesman Problem (TSP) where the set of cities is partitioned into clusters, and the salesman has to visit every cluster exactly once. The figure above depicts a solution  for an instance consisting of 1097 cities in the 49 continental US states (each state forms a cluster).</p>
+	  <p>GLKH transforms an E-GTSP instance into an asymmetric TSP instance and solves the latter using the TSP-solver LKH. The E-GTSP solution is extracted from the obtained TSP solution. Despite that LKH is not modified in order to cater for the unusual structure of the TSP instances, GLKH's performance is quite impressive. All instances in a well-known library of E-GTSP benchmark instances, <a href="http://www.cs.rhul.ac.uk/home/zvero/GTSPLIB/">GTSPLIB</a>, could be solved to optimality in a reasonable time, and it was possible to find high-quality solutions for a series of new large-scale E-GTSP instances with up to 17,180 clusters and 85,900 vertices. </p>
+	  <p>GLKH has been described in the report</p>
+	  <p>&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;K. Helsgaun,<br>
+&nbsp; &nbsp; &nbsp; &nbsp; <strong>&nbsp;</strong><em><a href="GLKH_Report.pdf">Solving the Equality Generalized Traveling Salesman Problem Using the Lin-Kernighan-Helsgaun Algorithm</a></em>. <br>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;Computer Science Report #141, Roskilde University, 2014.</p>
+	  <p>and in the paper</p>
+      <p>&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;K. Helsgaun,<br>
+  &nbsp; &nbsp; &nbsp; &nbsp; <strong>&nbsp;</strong><em><a href="http://link.springer.com/article/10.1007/s12532-015-0080-8">Solving the Equality Generalized Traveling Salesman Problem Using the Lin-Kernighan-Helsgaun Algorithm</a></em>. <br>
+  &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;Mathematical Programming Computation, September 2015, Volume 7, Issue 3, pp 269-287.	  </p>
+      <p><b>Installation</b></p>
+	  <p>GLKH has been implemented in the programming language C and runs under Unix/Linux.</p>
+	  <p>Source code, test instances and solution tours can be downloaded here: <a href="https://github.com/KeldHelsgaun/LKH/releases/download/GLKH/GLKH-1.1.tgz">GLKH-1.1.tgz</a> (gzipped tar file, approximately 12 MB).<br>
+	    <br>
+      Execute the following UNIX commands: </p>
+	  <blockquote>
+	    <p>tar xvfz GLKH-1.1.tgz<br>
+	      cd GLKH-1.1<br>
+        make</p>
+      </blockquote>
+	  <p>Four executable files called GLKH, GLKH_EXP, GLKH_CHECK, and LKH will now be available in the directory GLKH-1.1. </p>
+<p>GLKH is used for solving a given  instance once, whereas GLKH_EXP is used for solving an  instance using a specified number of independent runs. <br>
+  GLKH_CHECK may be used to check that a solution tour is feasible (i.e., visits each cluster exactly one and has the correct length). <br>
+  LKH is an executable of LKH-2.0.9.</p>
+<p>To ease the running of GLKH and GLKH_EXP,  two scripts, runGLKH and runGLKH_EXP, are provided. They create suitable parameter files and next execute GLKH and GLKH_EXP, respectively. </p>
+	  <p>The scripts runSmall, runLarge and runVeryLarge can be used for solving the GTSPLIB instances. It is recommended to run the script runSmall in order to test the installation:</p>
+	  <p>  &nbsp; &nbsp; &nbsp; &nbsp; ./runSmall</p>
+	  <p>The software is distributed for research use. The author reserves all rights to the code.</p>
+	  <p><strong>BAF instances</strong></p>
+	  <p>In his PhD thesis,&nbsp; &ldquo;<a href="http://tel.archives-ouvertes.fr/docs/00/45/93/67/PDF/2008AVIG0166_0_0.pdf"><em>Techniques hybrides de recherche exacte et approch&eacute;e: application &agrave; des probl&egrave;mes de transport</em></a><em>&rdquo;</em> (2008), Boris Bontoux defined a series of GTSP instances, where the groups (clusters) are not formed by a clustering method (as is the case for GTSPLIB), but are formed pseudorandomly. The current best g-tour costs found by GLKH are reported <a href="GLKH_BAF_Results.pdf">here</a>. The instances and the g-tours can be downloaded <a href="https://github.com/KeldHelsgaun/LKH/releases/download/GLKH/BAF.tgz">here</a> in tgz format.</p>
+	  <p><strong>MOM instances</strong></p>
+      <p>The paper &quot;M. Mestria, L. S. Ochi, and S. de Lima Martins: <a href="http://www.sciencedirect.com/science/article/pii/S0305054812002122"><em>GRASP with path relinking for the symmetric Euclidean clustered traveling salesman problem</em></a>, Computers &amp; Operations Research, Vol. 40, Issue 12, pp. 3218&ndash;3229 (2013)&quot; provides a <a href="http://labic.ic.uff.br/Instance/index.php">suite of test instances</a> for the Euclidean CTSP. However, these instances can also be used for testing GTSP-solvers. The current best tour costs found by GLKH are reported <a href="GLKH_MOM_Results.pdf">here</a>. The instances (in <a href="http://www.cs.rhul.ac.uk/home/zvero/GTSPLIB/">GTSPLIB format</a>) and the tours can be downloaded <a href="https://github.com/KeldHelsgaun/LKH/releases/download/GLKH/MOM.tgz">here</a> in tgz format.</p>
+      <p><strong>GTSP+ instances</strong></p>
+      <p>The paper &quot;S. L. Smith and F. Imeson: <a href="http://www.sciencedirect.com/science/article/pii/S0305054817301223">GLNS: An Effective Large Neighborhood Search Heuristic for the Generalized Traveling Salesman Problem</a>, Computers &amp; Operations Research (2017), provides a library of GTSP instances by adding constraints to some GTSPLIB instances. The current best tour costs found by GLKH are reported <a href="GLKH_GTSP%2B_Results.pdf">here</a>. The instances (in <a href="http://www.cs.rhul.ac.uk/home/zvero/GTSPLIB/">GTSPLIB format</a>) and the tours can be downloaded <a href="https://github.com/KeldHelsgaun/LKH/releases/download/GLKH/GTSP-plus.tgz">here</a> in tgz format.</p>
+<p><strong>A 115,475-city instance</strong></p>
+	  <p>Professor <a href="http://www.math.uwaterloo.ca/~bico/">William J. Cook</a> has proposed a <a href="http://www.math.uwaterloo.ca/tsp/data/usa/index.html">115,475-city challenge</a> through (nearly) all cities, towns, and villages in the contiguous 48 states, plus the District of Columbia. A GTSP version of the challenge is provided <a href="https://github.com/KeldHelsgaun/LKH/releases/download/GLKH/49usa115475.gtsp.gz">here</a>. The current best tour for this version was found by GLKH and has a length of 109,360.</p>
+	  <p><strong>Arc routing problem instances</strong> </p>
+	  <p>Many arc routing problems can be transformed into E-GTSP. The report</p>
+	  <p>&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;K. Helsgaun,<br>
+  &nbsp; &nbsp; &nbsp; &nbsp; <strong>&nbsp;</strong><em><a href="ARP_Report.pdf">Solving Arc Routing Problems Using the Lin-Kernighan-Helsgaun Algorithm</a></em>. <br>
+  &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;Technical Report, Roskilde University, 2014.</p>
+      <p>evaluates the performance of GLKH on a broad class  of transformed arc routing problems. It is shown that GLKH makes it possible to find solutions of good quality to large-scale undirected, mixed, and windy postman and general routing problem instances. The developed software is free of charge for academic and non-commercial use and can be downloaded <a href="https://github.com/KeldHelsgaun/LKH/releases/download/GLKH/ARP-GLKH.tgz">here</a> in source code together with test instances (45 MB).      </p>
+      <p><strong>CHANGES IN VERSION 1.1:</strong></p>
+      <p><a href="../LKH/">LKH-2.0.9</a> is used instead of LKH-2.0.7. This makes POPMUSIC candidate edge generation and GPX2 recombination available.</p>
+      <p><strong>VERSION 1.0:</strong></p>
+      <p>Created December 2013.</p>
+	  <p><br>
+      </p>
+	  <p>
+	    <center>
+	      [<a href="../">home</a>]
+        </center>
+      </p>
+    </blockquote>
+	
+
+</body>
+
+</html>
