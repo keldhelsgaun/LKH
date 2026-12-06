@@ -139,6 +139,16 @@ a:active {
   <p>Faster special 5- and 6-opt moves. For symmetric problems, the special 4-opt move tries more alternatives.</p>
   <p>POPMUSIC candidate sets: chains of fixed or common edges are handled as in LKH-3<br>
     (much better candidate sets for asymmetric instances).</p>
+  <p>A cost matrix is now only computed for the distance types <span class="style3">GEO</span>, <span class="style3">GEOM</span>, <span class="style3">GEO_MEEUS</span>, <span class="style3">GEOM_MEEUS</span><br>
+    and <span class="style3">ATT</span> (as before, only for at most 20000 nodes). For the other distance types,<br>
+    LKH is faster and uses far less memory without a cost matrix.</p>
+  <p>Hamiltonian path problems (<span class="style3">TYPE : HPP</span>) now work, whether the graph is given by an<br>
+    <span class="style3">EDGE_DATA_SECTION</span>, or the distances by coordinates or an <span class="style3">EDGE_WEIGHT_SECTION</span>.<br>
+    Tour files contain the path.</p>
+  <p>For <span class="style3">HCP</span>, and for <span class="style3">HPP</span> given by an <span class="style3">EDGE_DATA_SECTION</span>, a tour of cost 0 is optimal.<br>
+    If no <span class="style3">OPTIMUM</span> is given, a run now stops when such a tour is found.</p>
+  <p>The <span class="style3">K-MEANS</span> and <span class="style3">K-CENTER</span> tour partitionings are much faster on large instances<br>
+    (10-20 times faster on pla85900 with <span class="style3">SUBPROBLEM_SIZE</span> = 100). The partitions are unchanged.</p>
   <p>A <span class="style3">PRECISION</span> that would make transformed distances exceed the range of <span class="style3">int</span><br>
   is now reported as an error.</p>
   <p><strong>CHANGES IN VERSION 2.0.11:</strong><br>
