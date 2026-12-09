@@ -149,8 +149,17 @@ a:active {
   </blockquote>
   <p>An executable file called LKH will now be available in the directory LKH-3.0.15. </p>
   <p>A stand-alone executable for Windows machines may be downloaded <a href="https://github.com/keldhelsgaun/LKH/releases/download/LKH-3.0.15/LKH-3.exe">here</a>. A Visual Studio 2022 project is available <a href="https://github.com/keldhelsgaun/LKH/releases/download/LKH-3.0.15/LKHWin-3.0.15.zip">here</a>.</p>
+  <p><b>Multi-threaded version</b></p>
+  <p>A version of LKH-3.0.15 that can use several threads may be downloaded here: <a href="https://github.com/keldhelsgaun/LKH/releases/download/LKH-3.0.15/LKH-3.0.15-Threads.tgz">LKH-3.0.15-Threads.tgz</a> (gzipped tar file, approximately 2.4 MB). It is installed as above (in the directory LKH-3.0.15-Threads) and has one extra parameter:</p>
+  <blockquote>
+    <p><span class="style3">THREADS = &lt;integer&gt;</span><br>
+      Default: <span class="style3">1</span></p>
+  </blockquote>
+  <p>With <span class="style3">THREADS</span> &gt; 1, the runs are made in parallel, and the tours of the runs are merged at the end. Tours are compared on (penalty, cost). If the problem is divided into subproblems (<span class="style3">SUBPROBLEM_SIZE</span> &gt; 0), the subproblems are solved in parallel instead. The POPMUSIC and alpha-nearness candidate sets are also computed in parallel. Times are then measured in wall-clock time. Each thread holds its own copy of the problem, so the memory use grows with the number of threads. With <span class="style3">THREADS = 1</span>, the program behaves exactly as LKH-3.0.15. It was programmed with the assistance of Claude (Anthropic), an AI model, under the direction of the author, who has tested it.</p>
+  <p>A stand-alone executable of the multi-threaded version for Windows machines may be downloaded <a href="https://github.com/keldhelsgaun/LKH/releases/download/LKH-3.0.15/LKH-3-Threads.exe">here</a>. A Visual Studio 2022 project is available <a href="https://github.com/keldhelsgaun/LKH/releases/download/LKH-3.0.15/LKHWin-3.0.15-Threads.zip">here</a>.</p>
   <p>The code is distributed for academic and non-commercial use. The author reserves all rights to the code.</p>
   <p><strong>CHANGES IN VERSION 3.0.15:</strong></p>
+  <p>Some of the changes in this version were made with the assistance of Claude (Anthropic), an AI model, under the direction of the author, who has tested them.</p>
   <p>Tours may now be recombined by Edge Assembly Crossover (EAX). This is the new default:</p>
   <blockquote>
     <p><span class="style3">RECOMBINATION = { IPT | GPX2 | CLARIST | EAX } [ PENALTY | COST ]</span><br>
@@ -166,12 +175,12 @@ a:active {
       The integer is the maximum number of offspring per crossover (default: 30).<br>
       Default: <span class="style3">ERXT</span></p>
   </blockquote>
-  <p>The tours of the runs (if <span class="style3">POPULATION_SIZE</span> &lt;= 1) may now be merged when the runs are finished:</p>
+  <p>The tours of the runs may now be merged when the runs are finished:</p>
   <blockquote>
     <p><span class="style3">FINAL_MERGE = { YES | NO }</span><br>
       Default: <span class="style3">YES</span></p>
   </blockquote>
-  <p>With <span class="style3">YES</span>, the tours of all runs are saved and merged in rounds: in each round, the worst tour is merged with each of the other tours and then removed. With <span class="style3">NO</span>, the tour of each run is merged with the best tour found so far, as before.</p>
+  <p>With <span class="style3">YES</span>, the tours of all runs are saved and merged in rounds: in each round, the worst tour is merged with each of the other tours and then removed. With a population (<span class="style3">POPULATION_SIZE</span> &gt; 1), its final individuals take part as well. With <span class="style3">NO</span>, the program behaves as before: without a population, the tour of each run is merged with the best tour found so far.</p>
   <p>New keyword:</p>
   <blockquote>
     <p><span class="style3">LEARNED_CANDIDATE_RUNS = &lt;runs&gt; [ &lt;trials&gt; ]</span><br>
