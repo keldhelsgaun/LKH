@@ -135,6 +135,12 @@ a:active {
       The integer is the maximum number of offspring per crossover (default: 30).<br>
       Default: <span class="style3">ERXT</span></p>
   </blockquote>
+  <p>The tours of the runs (if <span class="style3">POPULATION_SIZE</span> &lt;= 1) may now be merged when the runs are finished:</p>
+  <blockquote>
+    <p><span class="style3">FINAL_MERGE = { YES | NO }</span><br>
+      Default: <span class="style3">YES</span></p>
+  </blockquote>
+  <p>With <span class="style3">YES</span>, the tours of all runs are saved and merged in rounds: in each round, the worst tour is merged with each of the other tours and then removed. With <span class="style3">NO</span>, the tour of each run is merged with the best tour found so far, as before.</p>
   <p><span class="style3">CLARIST</span> uses a refined component selection (a merge is never worse than before).</p>
   <p>Faster special 5- and 6-opt moves. For symmetric problems, the special 4-opt move tries more alternatives.</p>
   <p>POPMUSIC candidate sets: chains of fixed or common edges are handled as in LKH-3<br>
