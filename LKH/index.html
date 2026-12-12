@@ -121,6 +121,11 @@ a:active {
   </blockquote>
   <p>With <span class="style3">THREADS</span> &gt; 1, the runs are made in parallel, and the tours of the runs are merged at the end. If the problem is divided into subproblems (<span class="style3">SUBPROBLEM_SIZE</span> &gt; 0), the subproblems are solved in parallel instead. The POPMUSIC and alpha-nearness candidate sets are also computed in parallel. Times are then measured in wall-clock time. Each thread holds its own copy of the problem, so the memory use grows with the number of threads. With <span class="style3">THREADS = 1</span>, the program behaves exactly as LKH-2.0.12. It was programmed with the assistance of Claude (Anthropic), an AI model, under the direction of the author, who has tested it.</p>
   <p>A stand-alone executable of the multi-threaded version for Windows machines may be downloaded <a href="https://github.com/keldhelsgaun/LKH/releases/download/LKH-2.0.12/LKH-2-Threads.exe">here</a>. A Visual Studio 2022 project is available <a href="https://github.com/keldhelsgaun/LKH/releases/download/LKH-2.0.12/LKHWin-2.0.12-Threads.zip">here</a>.</p>
+  <p>The newest version can also be downloaded from permanent addresses, which do not change with the version, for example with wget in a script:</p>
+  <blockquote>
+    <p>wget https://github.com/keldhelsgaun/LKH/releases/download/LKH-2/LKH-2.tgz</p>
+  </blockquote>
+  <p>The other files have similar addresses: LKH-2-Threads.tgz, LKHWin-2.zip, LKHWin-2-Threads.zip, LKH-2.exe and LKH-2-Threads.exe. The archives unpack into a directory named after the version (here LKH-2.0.12 and LKH-2.0.12-Threads).</p>
   <p>The code is distributed for academic and non-commercial use. The author reserves all rights to the code.  </p>
   <p><strong>LKH-3</strong>, an extension of LKH-2 for solving constrained traveling salesman and vehicle routing problems, is available <a href="../LKH-3/">here</a>.</p>
   <p><strong>CHANGES IN VERSION 2.0.12:<br>
