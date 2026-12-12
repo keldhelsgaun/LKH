@@ -52,7 +52,9 @@ a:active {
     </p>
   </center>
   <center>
-    <p><a href="dk11455.tsp"><img src="dk11455.png" width="395" height="335" alt="Denmark image"></a></p>
+    <p><a href="dk11455.tsp"><video src="dk11455.mp4" width="395" height="335" poster="dk11455_poster.png"
+      autoplay muted loop playsinline title="LKH solving dk11455"><img src="dk11455.png" width="395" height="335"
+      alt="Denmark image"></video></a></p>
   </center>
   <p>LKH is an effective implementation of the Lin-Kernighan heuristic for solving the traveling salesman problem.</p>
   <p>Computational experiments have shown that LKH is highly effective. Even though the algorithm is approximate, optimal solutions are produced with an impressively high frequency. LKH has produced optimal solutions for all solved problems we have been able to obtain; including a 109399-city instance (at the time of writing, the largest nontrivial instance solved to optimality). Furthermore, the algorithm has improved the best known solutions for a series of large-scale instances with unknown optima, among these a 1,904,711-city instance (<a href="https://www.math.uwaterloo.ca/tsp/world/">World TSP</a>).</p>
@@ -171,6 +173,11 @@ a:active {
     (10-20 times faster on pla85900 with <span class="style3">SUBPROBLEM_SIZE</span> = 100). The partitions are unchanged.</p>
   <p>A <span class="style3">PRECISION</span> that would make transformed distances exceed the range of <span class="style3">int</span><br>
   is now reported as an error.</p>
+  <p>The random number generator is reseeded with <span class="style3">SEED</span> before the first run, so a run gives the same<br>
+    results whether the candidate sets are computed or read from a <span class="style3">CANDIDATE_FILE</span>.</p>
+  <p>A <span class="style3">CANDIDATE_FILE</span> is written before the edges of tour files, extra candidates and symmetric<br>
+    candidates are added. Before, reading the file could drop some candidates.</p>
+  <p><span class="style3">MOVE_TYPE</span> was printed twice.</p>
   <p><strong>CHANGES IN VERSION 2.0.11:</strong><br>
 </p>
   <p>Distances may be scaled.<br>

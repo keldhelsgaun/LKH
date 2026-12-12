@@ -217,6 +217,10 @@ a:active {
     If no <span class="style3">OPTIMUM</span> is given, a run now stops when such a tour is found.</p>
   <p>The <span class="style3">K-MEANS</span> and <span class="style3">K-CENTER</span> tour partitionings are much faster on large instances<br>
     (10-20 times faster on pla85900 with <span class="style3">SUBPROBLEM_SIZE</span> = 100). The partitions are unchanged.</p>
+  <p>The random number generator is reseeded with <span class="style3">SEED</span> before the first run, so a run gives the same<br>
+    results whether the candidate sets are computed or read from a <span class="style3">CANDIDATE_FILE</span>.</p>
+  <p>A <span class="style3">CANDIDATE_FILE</span> is written before the edges of tour files, extra candidates and symmetric<br>
+    candidates are added. Before, reading the file could drop some candidates.</p>
   <p><strong>CHANGES IN VERSION 3.0.14:</strong><br>
 </p>
   <p>Added code for solving<br>
