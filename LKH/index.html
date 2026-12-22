@@ -178,6 +178,18 @@ a:active {
   <p>A <span class="style3">CANDIDATE_FILE</span> is written before the edges of tour files, extra candidates and symmetric<br>
     candidates are added. Before, reading the file could drop some candidates.</p>
   <p><span class="style3">MOVE_TYPE</span> was printed twice.</p>
+  <p>New parameter for the final merge:</p>
+  <blockquote>
+    <p><span class="style3">DUPLICATES = { COST | TOURS }</span><br>
+      <span class="style3">TOURS</span>: before each round, a tour is removed if it has the same cost and the same edges as a better tour.<br>
+      <span class="style3">COST</span>: a tour is removed if it has the same cost as a better tour (as before).<br>
+      Default: <span class="style3">TOURS</span></p>
+  </blockquote>
+  <p>Every node gets at least two candidate edges, if possible.</p>
+  <p>For ATSP instances, the default of <span class="style3">MAX_CANDIDATES</span> is 10 (5 for other problem types).</p>
+  <p>ATSP instances are solved as in LKH-3, so that LKH-2 and LKH-3 give the same results.</p>
+  <p>A <span class="style3">DISPLAY_DATA_SECTION</span> may be given without <span class="style3">DISPLAY_DATA_TYPE</span> (the display data are then two-dimensional),<br>
+    and for ATSP instances (one line per city).</p>
   <p><strong>CHANGES IN VERSION 2.0.11:</strong><br>
 </p>
   <p>Distances may be scaled.<br>

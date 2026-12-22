@@ -221,6 +221,16 @@ a:active {
     results whether the candidate sets are computed or read from a <span class="style3">CANDIDATE_FILE</span>.</p>
   <p>A <span class="style3">CANDIDATE_FILE</span> is written before the edges of tour files, extra candidates and symmetric<br>
     candidates are added. Before, reading the file could drop some candidates.</p>
+  <p>New parameter for the final merge:</p>
+  <blockquote>
+    <p><span class="style3">DUPLICATES = { COST | TOURS }</span><br>
+      <span class="style3">TOURS</span>: before each round, a tour is removed if it has the same penalty, cost and edges as a better tour.<br>
+      <span class="style3">COST</span>: a tour is removed if it has the same penalty and cost as a better tour (as before).<br>
+      Default: <span class="style3">TOURS</span></p>
+  </blockquote>
+  <p>Every node gets at least two candidate edges, if possible.</p>
+  <p>For <span class="style3">TYPE: ATSP</span>, the default of <span class="style3">MAX_CANDIDATES</span> is 10 (5 for other problem types), and the default of<br>
+    <span class="style3">MAX_TRIALS</span> is the number of cities (as documented), not twice that number.</p>
   <p><strong>CHANGES IN VERSION 3.0.14:</strong><br>
 </p>
   <p>Added code for solving<br>
